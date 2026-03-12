@@ -1,0 +1,352 @@
+ASP.NET WEB Forms:
+
+1] install vs 2022
+
+=>Rayser scientist:
+
+	-> <%@ Page Title="Home Page" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="WebApplication1._Default" %>
+
+=> Wroking on the IIS Server.
+
+=> extension : .aspx
+
+=> Example:
+
+   
+    <p> <asp:Label ID="lblMessage" runat="server" Text="Hello"></asp:Label> </p>
+
+  <p>
+    <asp:Button 
+        ID="btnChange" 
+        runat="server" 
+        Text="Click Me"
+        CssClass="btn btn-primary"
+        OnClick="btnChange_Click" />
+</p>
+
+
+####.cs file 
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace WebApplication1
+{
+    public partial class _Default : Page
+    {
+
+        protected void btnChange_Click(object sender, EventArgs e)
+        {
+            lblMessage.Text = "Hello how are you";
+            btnChange.Text = "Hello hdfow are you";
+            btnChange.Visible = false;
+
+        }
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack) // Only first load
+            {
+                btnChange.Text = "Click Me";
+            }
+        }
+
+
+    }
+}
+
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+| Master Page In ASP.NET Web Forms |
+
+1] 🟢 What is a Master Page?:
+
+	-> A Master page is like a template for your website.
+	-> You define the common parts once ( header, menu, footer) in the master page.
+
+	For Instance:
+
+		<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="WebApplication1.SiteMaster" %>
+			<!DOCTYPE html>
+			<html>
+			<head runat="server">
+			    <title>My Website</title>
+			    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+			</head>
+			<body>
+			    <header>
+			        <h1>My Site Header</h1>
+			        <nav>Menu Links</nav>
+			    </header>
+
+			    <main>
+			        <!-- This is where page-specific content goes -->
+			        <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+			    </main>
+
+			    <footer>
+			        My Footer © 2026
+			    </footer>
+			</body>
+			</html>
+
+		1] ContentPlaceHolder = a placeholder for each page's unique content.
+		2] Everything else (header/footer) is shared across all pages.
+
+
+	2] Content Pages (Default.aspx) :
+
+		- This is your normal page.
+
+		<%@ Page Title="Home Page" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="WebApplication1._Default" %>
+
+		<asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
+		    <h2>Welcome to My Home Page!</h2>
+		    <p>This is the page-specific content.</p>
+		</asp:Content>
+	
+
+		1] MasterPageFile="~/Site.Master" : link it to the master page.
+		2] ContentPlaceHolderID="MainContent" : tells it where to put this content.
+
+
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+2] CSS and media
+
+	-> Create -> css->stylesshet.css file
+	-> link file into master page header:
+		<link href="Css\StyleSheets.css" rel="stylesheet" type="text/css" />
+
+
+A] Images
+	-> Create -> images folter -> add images.
+	-> Use in any folder ->  <img src="images/Screenshot.png" width="50" height="50"/>
+
+
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+3] Validation Control in ASP.net web form
+
+	-> Toolbox -> text box, requiredFiledValidator 
+	-> Ctrl + Alt + X
+
+----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
+
+04 | Regular Expression Validator In ASP.NET Web Forms
+
+
+
+
+
+----------------------------------------------------------------------------------------
+***********************************C#***********************************
+----------------------------------------------------------------------------------------
+
+1] ArrayList: ArrayList can store items of any type, and its size can grow dynamically.
+
+
+using System;
+using System.Collections; // Needed for ArrayList
+
+class Program
+{
+    static void Main()
+    {
+        ArrayList students = new ArrayList();
+        students.Add("Alice");
+        students.Add("Bob");
+        students.Add("Charlie");
+
+        Console.WriteLine("Student Names:");
+        foreach (string student in students)
+        {
+            Console.WriteLine(student);
+        }
+
+        Console.WriteLine("Total students: " + students.Count);
+    }
+}
+
+----------------------------------------------------------------------------------------------------
+
+2] List<T> (Generic List):List<T> is strongly typed (you define the type). Much safer than ArrayList.
+
+
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        List<string> students = new List<string> { "Alice", "Bob", "Charlie" };
+        
+        // Add new student
+        students.Add("David");
+
+        // Print names
+        foreach (string student in students)
+        {
+            Console.WriteLine(student);
+        }
+
+        Console.WriteLine("Total students: " + students.Count);
+    }
+}
+
+
+### METHODS ###
+
+=> Add(item):
+
+	->Adds an item to the list 
+	->students.Add("Emma");
+
+
+=> AddRange(collection):
+
+	->Adds multiple items at once 	
+	->students.AddRange(new List<string>{"Frank","Grace"});
+
+=> Remove(item):
+
+	-> Removes the first occurrence of the item
+	-> students.Remove("Bob");
+
+=> RemoveAt(index):
+
+	-> Removes item at a specific index
+	-> students.RemoveAt(1);
+
+
+=> Insert(index, item):
+
+	-> Inserts an item at a specific position
+	-> students.Insert(1, "Henry");
+
+=> Contains(item):
+
+	-> Checks if item exists
+	-> students.Contains("Alice");
+
+=> IndexOf(item):
+
+	-> Returns index of item or -1 if not found
+	-> students.IndexOf("Charlie");
+
+=> Count :
+
+	-> Returns the number of items
+	-> students.Count;
+
+
+=> Clear() :
+
+	-> Removes all items
+	-> students.Clear();
+
+=> Sort():
+
+	-> Sorts items (alphabetically for strings, numerically for numbers)
+	-> students.Sort();	
+
+=> Reverse():
+
+	-> Reverses the list order
+	-> students.Reverse();
+
+
+
+----------------------------------------------------------------------------------------------------
+
+3] Dictionary<TKey, TValue>: A dictionary stores key-value pairs. Example: Student ID → Name
+
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Dictionary<int, string> students = new Dictionary<int, string>();
+        students.Add(101, "Alice");
+        students.Add(102, "Bob");
+        students.Add(103, "Charlie");
+
+        // Access by key
+        Console.WriteLine("Student 102: " + students[102]);
+
+        // Loop through dictionary
+        foreach (var kvp in students)
+        {
+            Console.WriteLine("ID: " + kvp.Key + ", Name: " + kvp.Value);
+        }
+
+        Console.WriteLine("Total students: " + students.Count);
+    }
+}
+
+
+Methods :
+
+1] Add method:
+
+
+a) Add method – throws an error if the key already exists.
+
+Dictionary<int, string> students = new Dictionary<int, string>();
+students.Add(101, "Alice");
+students.Add(102, "Bob");
+
+
+b) Indexer ([]) – overwrites the value if key exists, or adds new if key doesn’t exist.
+
+
+students[103] = "Charlie"; // Adds new
+students[102] = "Bobby";   // Updates existing key 102
+
+2] Removing Items
+
+=> students.Remove(101); // Removes key 101
+
+bool hasKey = students.ContainsKey(102);   // true
+bool hasValue = students.ContainsValue("Alice"); // false after removal
+
+
+Console.WriteLine("Total students: " + students.Count);
+
+
+3] Iterating Dictionary
+
+
+foreach (var kvp in students)
+{
+    Console.WriteLine("ID: " + kvp.Key + ", Name: " + kvp.Value);
+}
+
+
+----------------------------------------------------------------------------------------
+***********************************C#***********************************
+----------------------------------------------------------------------------------------
+
+
+----------------------------------------------------------------------------------------
+***********************************QUERIES ABOUT ASP***********************************
+----------------------------------------------------------------------------------------
+
+
+0] Dir and folder structure explaination.
+
+1] CODE DEPLOYMENT PROCESS
+
+
+
+----------------------------------------------------------------------------------------
+***********************************QUERIES ABOUT ASP***********************************
+----------------------------------------------------------------------------------------
